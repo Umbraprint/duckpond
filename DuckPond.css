@@ -5585,7 +5585,7 @@ html body > .midnight-v12-sprite.pond-approved-beak.pond-frame-visible {
   visibility: visible !important;
 }
 
-/* DuckPond 2.0 | Winter beta 0.1.1 | Standard UNIT3D layout.
+/* DuckPond 2.0 | Winter beta 0.1.6 | Standard UNIT3D layout.
    Based on the approved v5 UI. Artwork is kept outside the stylesheet. */
 :root, html, html body {
   --dp2-active: winter;
@@ -5604,9 +5604,9 @@ html body > .midnight-v12-sprite.pond-approved-beak.pond-frame-visible {
   --panel-fg: var(--at-text); --panel-head-fg: var(--at-accent);
   color-scheme: dark; scrollbar-color: #526f8a #172638;
 }
-html[data-dp2-period="morning"],html[data-dp2-period="morning"] body { --dp2-wallpaper: url("./wallpapers/winter/morning.webp"); --at-accent:#a8d1ef; }
-html[data-dp2-period="twilight"],html[data-dp2-period="twilight"] body { --dp2-wallpaper: url("./wallpapers/winter/twilight.webp"); --at-accent:#d5b9ef; }
-html[data-dp2-period="midnight"],html[data-dp2-period="midnight"] body { --dp2-wallpaper: url("./wallpapers/winter/midnight.webp"); --at-accent:#92baff; }
+html[data-dp2-period="morning"],html[data-dp2-period="morning"] body { --dp2-wallpaper: url("./wallpapers/winter/morning.webp?v=0.1.6"); --at-accent:#a8d1ef; }
+html[data-dp2-period="twilight"],html[data-dp2-period="twilight"] body { --dp2-wallpaper: url("./wallpapers/winter/twilight.webp?v=0.1.6"); --at-accent:#d5b9ef; }
+html[data-dp2-period="midnight"],html[data-dp2-period="midnight"] body { --dp2-wallpaper: url("./wallpapers/winter/midnight.webp?v=0.1.6"); --at-accent:#92baff; }
 html { background: #101a29 var(--dp2-wallpaper) center center / cover no-repeat fixed !important; }
 html body { background: transparent !important; isolation:isolate !important; min-height:100vh; }
 html::before,html::after,html > head::before,html > head::after,html body::before,html body::after { content:none !important; display:none !important; animation:none !important; background:none !important; }
@@ -5621,13 +5621,17 @@ html body:has(.torrent-meta-bar) .torrent-actions__btn--download {background:var
 /* The scene uses one common 16:9 cover coordinate space for every asset. */
 #dp2-scene {position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;isolation:isolate;container-type:size;}
 #dp2-stage {position:absolute;left:50%;top:50%;width:max(100cqw,177.777778cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%);container-type:size;overflow:hidden;background:var(--dp2-wallpaper) center/100% 100% no-repeat;}
-#dp2-stage > .dp2-sky {position:absolute;inset:0;overflow:hidden;mask-image:url("./wallpapers/winter/sky-mask.png");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("./wallpapers/winter/sky-mask.png");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;}
+#dp2-stage > .dp2-sky {position:absolute;inset:0;overflow:hidden;mask-image:url("./wallpapers/winter/sky-mask.png?v=0.1.6");mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url("./wallpapers/winter/sky-mask.png?v=0.1.6");-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;}
 .dp2-body,.dp2-rays {position:absolute;width:var(--cel-size);aspect-ratio:1;left:var(--cel-x);top:var(--cel-y);transform:translate(-50%,-50%);object-fit:contain;}
 .dp2-rays {animation:dp2-ray-turn var(--ray-period) linear infinite;}
 @keyframes dp2-ray-turn {to{transform:translate(-50%,-50%) rotate(360deg);}}
-.dp2-cloud {position:absolute;left:0;top:var(--cloud-y);width:var(--cloud-width);height:auto;opacity:var(--cloud-opacity);animation:dp2-cloud-drift var(--cloud-period) var(--cloud-delay) linear infinite;will-change:transform;}
+.dp2-cloud {position:absolute;left:0;top:var(--cloud-y);width:var(--cloud-width);height:auto;max-width:none;display:block;opacity:var(--cloud-opacity);animation:dp2-cloud-drift var(--cloud-period) var(--cloud-delay) linear infinite;will-change:transform;}
 @keyframes dp2-cloud-drift {from{transform:translateX(-105%);}to{transform:translateX(100cqw);}}
-.dp2-snowman {position:absolute;left:10.5%;bottom:5.5%;width:auto;height:auto;max-width:11.8%;max-height:25%;transform:translateX(-50%);}
+/* Anchored snowman on the left snowbank. The foot overlaps the snow and fades along the slope. */
+#dp2-stage > .dp2-snowman-ground {position:absolute;left:11.9%;top:59.6%;width:5.8%;height:1.9%;transform:translate(-50%,-50%) rotate(9deg);border-radius:50%;background:radial-gradient(ellipse at center,rgba(28,36,65,.42) 0%,rgba(32,40,65,.21) 39%,transparent 73%);pointer-events:none;}
+#dp2-stage > .dp2-snowman {position:absolute;left:11.9%;top:42.6%;bottom:auto;width:auto;height:17%;max-width:none;max-height:none;transform:translateX(-50%);object-fit:contain;mask-image:linear-gradient(174deg,#000 0%,#000 85%,rgba(0,0,0,.92) 90%,transparent 98%);-webkit-mask-image:linear-gradient(174deg,#000 0%,#000 85%,rgba(0,0,0,.92) 90%,transparent 98%);pointer-events:none;}
+html[data-dp2-period="midnight"] #dp2-stage > .dp2-snowman-ground {opacity:.65;}
+html[data-dp2-period="twilight"] #dp2-stage > .dp2-snowman-ground {opacity:.85;}
 .dp2-snowflake {position:absolute;left:var(--flake-x);top:-12px;width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#eef7ff;opacity:var(--flake-opacity);animation:dp2-snow-fall var(--flake-time) var(--flake-delay) linear infinite;}
 @keyframes dp2-snow-fall {to{transform:translate(var(--flake-drift),105cqh);}}
 @media(prefers-reduced-motion:reduce){.dp2-cloud,.dp2-rays,.dp2-snowflake{animation-play-state:paused!important}.dp2-snowflake{display:none!important}}

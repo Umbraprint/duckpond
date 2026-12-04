@@ -1,13 +1,15 @@
 {
-  "x": 0.105,
-  "bottom_y": 0.945,
-  "max_width_as_wallpaper_width": 0.118,
-  "max_height_as_wallpaper_height": 0.25,
+  "x": 0.119,
+  "top_y": 0.426,
+  "height_as_wallpaper_height": 0.17,
+  "base_y": 0.596,
+  "shadow_center_y": 0.596,
+  "note": "CSS contact shadow and foot fade; fixed geometry, phase-specific lighting assets.",
   "lighting_multipliers": {
     "morning": [
-      0.96,
-      0.89,
-      0.82
+      1.03,
+      0.95,
+      0.88
     ],
     "day": [
       1,
@@ -15,14 +17,14 @@
       1
     ],
     "twilight": [
-      0.86,
-      0.64,
-      0.65
+      0.94,
+      0.57,
+      0.69
     ],
     "midnight": [
-      0.4,
-      0.54,
-      0.79
+      0.23,
+      0.37,
+      0.67
     ]
   }
 }
