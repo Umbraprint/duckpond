@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         DuckPond 2.0 — Winter + Chat Minimize
-// @namespace    https://github.com/umbraprint/lstcss
-// @version      0.1.0
+// @namespace    https://github.com/Umbraprint/duckpond
+// @version      0.1.1
 // @description  Winter wallpaper clock, animated scenery, and optional idle chat minimization on LST.
 // @match        https://lst.gg/*
 // @match        https://www.lst.gg/*
 // @run-at       document-idle
 // @grant        none
-// @updateURL    https://umbraprint.github.io/lstcss/DuckPond-2.0/js/DuckPond.user.js
-// @downloadURL  https://umbraprint.github.io/lstcss/DuckPond-2.0/js/DuckPond.user.js
+// @updateURL    https://umbraprint.github.io/duckpond/js/DuckPond.user.js
+// @downloadURL  https://umbraprint.github.io/duckpond/js/DuckPond.user.js
 // ==/UserScript==
 (() => {
   'use strict';
@@ -21,7 +21,7 @@
     twilight:[63,22.2,24,160,true], midnight:[61,10.5,24,120,false]
   };
   const snowLight = { morning:'brightness(.90) sepia(.09)',day:'none',twilight:'brightness(.75) sepia(.22) hue-rotate(320deg)',midnight:'brightness(.52) sepia(.20) hue-rotate(165deg) saturate(1.3)' };
-  const repo = 'https://umbraprint.github.io/lstcss/DuckPond-2.0/';
+  const repo = 'https://umbraprint.github.io/duckpond/';
   const assetBase = () => {
     const link = [...document.querySelectorAll('link[rel~="stylesheet"]')].find(x => /\/DuckPond\.css(?:[?#]|$)/i.test(x.href));
     return link ? new URL('./',link.href).href : repo;

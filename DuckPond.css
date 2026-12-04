@@ -1,4 +1,4 @@
-/* DuckPond 2.0 winter beta — repository umbraprint/lstcss. Original v5 credits retained below. */
+/* DuckPond 2.0 winter beta — repository Umbraprint/duckpond. Original v5 credits retained below. */
 /* ==========================================================
    Rubber Duck - LST
    A sunny duck pond. Butter-yellow sky, cream panels, bark
@@ -5585,12 +5585,11 @@ html body > .midnight-v12-sprite.pond-approved-beak.pond-frame-visible {
   visibility: visible !important;
 }
 
-/* DuckPond 2.0 | Winter beta 0.1 | Revel-inspired geometry.
+/* DuckPond 2.0 | Winter beta 0.1.1 | Standard UNIT3D layout.
    Based on the approved v5 UI. Artwork is kept outside the stylesheet. */
 :root, html, html body {
   --dp2-active: winter;
   --dp2-wallpaper: url("./wallpapers/winter/day.webp");
-  --dp2-content: 1024px;
   --at-bg: #101a29; --at-bg2: #172638; --at-bg3: #21354a;
   --at-border: rgba(145,201,239,.28); --at-accent: #91c9ef;
   --at-accent2: #c6e8ff; --at-accent-faint: rgba(145,201,239,.14);
@@ -5612,18 +5611,7 @@ html { background: #101a29 var(--dp2-wallpaper) center center / cover no-repeat 
 html body { background: transparent !important; isolation:isolate !important; min-height:100vh; }
 html::before,html::after,html > head::before,html > head::after,html body::before,html body::after { content:none !important; display:none !important; animation:none !important; background:none !important; }
 html > head > meta:nth-of-type(1),html > head > meta:nth-of-type(2),html body > .midnight-v12-sprite {display:none !important;pointer-events:none !important;}
-/* Center only page-level containers, not the chat's nested main element. */
-@media (min-width:1100px) {
-  html,html body { --layout-padding-x: 0px; }
-  html body > :is(main,header,footer,nav.top-nav),
-  html body > :is(.layout,.layout__content,.app,.app__content) > :is(main,header,footer,nav.top-nav),
-  html body main[class^="page__"],html body main[class*=" page__"] {
-    box-sizing:border-box !important; width:min(var(--dp2-content),calc(100% - 24px)) !important;
-    max-width:var(--dp2-content) !important; margin-inline:auto !important;
-  }
-  html body nav.top-nav {max-width:var(--dp2-content) !important; width:min(var(--dp2-content),100%) !important; margin-inline:auto !important;}
-  html body .chatV2__layout,html body .chatV2__layout.is-members-collapsed {min-width:0 !important;}
-}
+/* Standard layout: native UNIT3D widths, margins and navigation remain in control. */
 html body nav.top-nav {background:#15263a !important;border-color:var(--at-border) !important;}
 html body :is(section.chatV2,.chatV2__layout,.panelV2.chatbox,.chatV2__messages,.chatV2__messageList,.chatV2__feed,article.chatbox-message,.chatroom__users) {background-color:var(--at-bg2) !important; border-color:var(--at-border) !important;}
 html body section.chatV2 :is(.chatV2__header,.chatV2__composer,.chatV2__railHeader,.chatV2__membersHeader,.chatV2__toolbar,.chatV2__giveaway,.chatV2__giveawayBar,.chatV2__me) {background-color:var(--at-bg3) !important;}
