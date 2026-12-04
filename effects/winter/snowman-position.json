@@ -1,0 +1,28 @@
+{
+  "x": 0.105,
+  "bottom_y": 0.945,
+  "max_width_as_wallpaper_width": 0.118,
+  "max_height_as_wallpaper_height": 0.25,
+  "lighting_multipliers": {
+    "morning": [
+      0.96,
+      0.89,
+      0.82
+    ],
+    "day": [
+      1,
+      1,
+      1
+    ],
+    "twilight": [
+      0.86,
+      0.64,
+      0.65
+    ],
+    "midnight": [
+      0.4,
+      0.54,
+      0.79
+    ]
+  }
+}
