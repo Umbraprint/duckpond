@@ -1,0 +1,22 @@
+{
+  "morning": {
+    "x": 0.435,
+    "y": 0.228,
+    "radius_as_width": 0.017
+  },
+  "day": {
+    "x": 0.62,
+    "y": 0.1,
+    "radius_as_width": 0.024
+  },
+  "twilight": {
+    "x": 0.624,
+    "y": 0.236,
+    "radius_as_width": 0.019
+  },
+  "midnight": {
+    "x": 0.61,
+    "y": 0.105,
+    "radius_as_width": 0.024
+  }
+}
