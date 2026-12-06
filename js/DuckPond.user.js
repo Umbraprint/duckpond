@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         DuckPond 2.0 — Winter / Autumn + Chat Minimize
+// @name         DuckPond 2.0 — Four Seasons + Chat Minimize
 // @namespace    https://github.com/Umbraprint/duckpond
-// @version      0.1.21
+// @version      0.1.24
 // @description  Seasonal wallpaper clock, animated scenery, and optional idle chat minimization on LST.
 // @match        https://lst.gg/*
 // @match        https://www.lst.gg/*
@@ -15,7 +15,7 @@
   'use strict';
   if (document.documentElement.dataset.dp2Running) return;
   document.documentElement.dataset.dp2Running = '1';
-  document.documentElement.dataset.dp2Version = '0.1.21';
+  document.documentElement.dataset.dp2Version = '0.1.24';
   const root = document.documentElement;
   const phases = ['midnight','morning','day','twilight'];
   const celestial = {
@@ -34,9 +34,14 @@
   // Two pre-rendered seamless snow textures. No canvas, frame loop, or
   // per-flake elements. The compositor animates transform only.
   const seasonKey='duckpond.season.test.v1';
-  let season='winter';try{if(localStorage.getItem(seasonKey)==='autumn')season='autumn';}catch{}
+  const seasonChoices=['winter','autumn','spring','summer'];
+  const calendarSeason=()=>['winter','spring','summer','autumn'][Math.floor((new Date().getMonth()+1)%12/3)];
+  let seasonMode='auto';try{const saved=localStorage.getItem(seasonKey);if(seasonChoices.includes(saved))seasonMode=saved;}catch{}
+  let season=seasonMode==='auto'?calendarSeason():seasonMode;
+  const springCelestial={"morning":[43.5,23.0,20.0,145,true],"day":[62.0,10.0,30.0,115,true],"twilight":[62.4,23.0,24.0,160,true],"midnight":[61.0,10.4,24.0,120,false]};
+  const summerCelestial={"morning":[43.4375,22.77777777777778,20.0,145,true],"day":[62.03125000000001,10.0,30.0,115,true],"twilight":[62.5,23.61111111111111,24.0,160,true],"midnight":[61.09375,10.555555555555555,24.0,120,false]};
   const autumnCelestial={...celestial,day:[62,10,30,115,true]};
-  const seasonStyle=el('style','',document.head);seasonStyle.textContent=`html[data-dp2-season=autumn],html[data-dp2-season=autumn] body{--dp2-wallpaper:var(--dp2-autumn-wallpaper)!important;} `;
+  const seasonStyle=el('style','',document.head);seasonStyle.textContent=`html[data-dp2-season=autumn],html[data-dp2-season=autumn] body{--dp2-wallpaper:var(--dp2-autumn-wallpaper)!important;} html[data-dp2-season=spring],html[data-dp2-season=spring] body{--dp2-wallpaper:var(--dp2-spring-wallpaper)!important;} html[data-dp2-season=summer],html[data-dp2-season=summer] body{--dp2-wallpaper:var(--dp2-summer-wallpaper)!important;} `;
   const snowEnabledKey='duckpond.weather.snow.enabled.v1';
   let snowEnabled=true;
   try{snowEnabled=localStorage.getItem(snowEnabledKey)!=='off';}catch{}
@@ -52,6 +57,33 @@ function startAutumnLeaves(layer,planes,animations){
 for(let i=0;i<25;i++){let left=i%2===0,x=left?.06+random()*.27:.72+random()*.23,y=.025+random()*.23;let dx=(left?1:-1)*(.04+random()*.15),dy=.32+random()*.29,rot=random()*360,size=14+random()*15,dur=(9+random()*9),keys=[];for(let j=0;j<=12;j++){let t=j/12;let sway=Math.sin(t*Math.PI*4+i)*.023;let px=x+dx*t+sway,py=y+dy*t;let scaleX=.35+.65*Math.abs(Math.cos(t*Math.PI*3+i));keys.push({offset:t,transform:pose(px,py,rot+t*(left?290:-240)+Math.sin(t*7)*22,scaleX,1),opacity:Math.min(1,t*10,(1-t)*8)*.96});}let n=node(i,size);animations.push(n.animate(keys,{duration:dur*1000,iterations:Infinity,delay:-dur*1000*random(),easing:'linear'}));}
 for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()*.075);let dur=23+random()*20,rot=-20+random()*40,size=12+random()*9;let n=node(i+1,size);let keys=[];for(let j=0;j<=8;j++){let t=j/8;keys.push({offset:t,transform:pose(x+dx*t,y+Math.sin(t*Math.PI*2+i)*.005,rot+Math.sin(t*Math.PI*2)*9,1,.48),opacity:Math.min(1,t*8,(1-t)*8)*.9});}animations.push(n.animate(keys,{duration:dur*1000,iterations:Infinity,delay:-dur*1000*random(),easing:'linear'}));}}
 
+  const springStyle=el("style","",document.head);springStyle.textContent=`.dp2-butterfly{position:absolute;left:0;top:0;pointer-events:none;perspective:160px;transform-origin:center;aspect-ratio:1.2}.dp2-wing{position:absolute;top:0;width:50%;height:100%;background-size:100% 100%;background-repeat:no-repeat;backface-visibility:visible}.dp2-wing.left{left:0;transform-origin:100% 50%;animation:dp2-flap-left var(--beat) ease-in-out infinite alternate}.dp2-wing.right{right:0;transform-origin:0 50%;animation:dp2-flap-right var(--beat) ease-in-out infinite alternate}.dp2-thorax{position:absolute;left:48%;top:23%;width:4%;height:62%;border-radius:50%;background:#30271b}.dp2-thorax:before,.dp2-thorax:after{content:'';position:absolute;top:-25%;height:34%;width:1px;background:#30271b;transform-origin:bottom}.dp2-thorax:before{transform:rotate(-25deg)}.dp2-thorax:after{transform:rotate(25deg)}@keyframes dp2-flap-left{from{transform:rotateY(12deg)}to{transform:rotateY(76deg)}}@keyframes dp2-flap-right{from{transform:rotateY(-12deg)}to{transform:rotateY(-76deg)}}
+.dp2-birds{position:absolute;inset:0 0 auto;height:34%;pointer-events:none;overflow:hidden;mask-size:100% 294.1176470588%;mask-repeat:no-repeat;mask-position:0 0;}.dp2-bird-flock{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}.dp2-bird{position:absolute;display:block;transform-origin:center;overflow:visible}.dp2-bird svg{max-width:none;max-height:none;display:block;width:100%;height:auto;overflow:visible}.dp2-bird .dp2-wing-far,.dp2-bird .dp2-wing-near{transform-box:view-box;transform-origin:53.125% 50%;animation:dp2-birdbeat var(--beat) ease-in-out infinite alternate;animation-delay:var(--delay)}.dp2-bird .dp2-wing-far{animation-delay:calc(var(--delay) - 0.045s)}@keyframes dp2-birdbeat{0%,10%{transform:scaleY(1)}48%{transform:scaleY(.10)}90%,100%{transform:scaleY(-.74)}}`;
+const butterflyColors=[['#ffb137','#e66a0c','#432316','#ffe6ab'],['#e1f4ff','#438bdf','#173b62','#f7fdff'],['#fff6b8','#d1aa43','#51492f','#fffde8']];
+function butterflyWing(p,mirror){let [a,b,c,d]=p;let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 82"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><g ${mirror?'transform="translate(52 0) scale(-1 1)"':''}><path d="M50 39C28 6 8 0 4 13C-1 27 9 44 29 47C8 40 4 55 12 68C20 82 40 74 50 48Z" fill="url(#g)" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/><path d="M49 42Q22 21 7 15M49 42Q22 36 7 32M49 44Q25 47 15 57M49 46Q34 61 24 72M49 44Q38 25 28 15" fill="none" stroke="${c}" stroke-width="1.7"/><g fill="${d}"><ellipse cx="10" cy="16" rx="2" ry="3"/><ellipse cx="8" cy="25" rx="1.6" ry="2.5"/><ellipse cx="15" cy="38" rx="2.2" ry="2"/><ellipse cx="13" cy="59" rx="2" ry="2.8"/><ellipse cx="23" cy="70" rx="2.6" ry="1.9"/><ellipse cx="34" cy="67" rx="2" ry="1.6"/></g></g></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;}
+const wingSprites=butterflyColors.map(c=>[butterflyWing(c,false),butterflyWing(c,true)]);
+// Closed, asymmetrical routes near the flowers and pond; coordinates normalized to the artwork.
+const paths=[[[.11,.65],[.18,.53],[.26,.59],[.21,.70],[.09,.73],[.11,.65]],[[.24,.39],[.34,.34],[.42,.48],[.35,.59],[.22,.53],[.24,.39]],[[.75,.48],[.84,.39],[.92,.52],[.87,.63],[.74,.61],[.75,.48]],[[.69,.75],[.79,.65],[.86,.74],[.78,.85],[.64,.84],[.69,.75]],[[.38,.67],[.50,.56],[.62,.62],[.57,.72],[.45,.76],[.38,.67]],[[.53,.39],[.63,.32],[.73,.40],[.66,.51],[.55,.47],[.53,.39]]];
+const sizes=[34,24,28,40,30,20],durations=[18,24,20,22,26,29],beats=[.12,.15,.13,.17,.14,.11];
+function startSpringButterflies(layer,planes,animations){
+
+const w=1280,h=720;paths.forEach((path,i)=>{const n=document.createElement('div');n.className='dp2-butterfly';n.style.width=sizes[i]/12.8+'cqw';n.style.opacity=phase==='twilight'?'.82':'1';n.style.setProperty('--beat',beats[i]+'s');let pair=wingSprites[i%3];for(let j=0;j<2;j++){let v=document.createElement('span');v.className='dp2-wing '+(j?'right':'left');v.style.backgroundImage=pair[j];n.append(v);}let body=document.createElement('span');body.className='dp2-thorax';n.append(body);layer.append(n);planes.push(n);
+const p=path.slice(0,-1),N=p.length,keys=[];function point(k,t){let a=p[(k-1+N)%N],b=p[k%N],c=p[(k+1)%N],d=p[(k+2)%N];return [0,1].map(j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(-a[j]+3*b[j]-3*c[j]+d[j])*t*t*t));}let lastAngle=null;for(let j=0;j<=N*12;j++){let k=Math.floor(j/12)%N,t=(j%12)/12,xy=point(k,t),q=point(k,t+.005),angle=Math.atan2((q[1]-xy[1])*h,(q[0]-xy[0])*w)*180/Math.PI+90;if(lastAngle!==null){while(angle-lastAngle>180)angle-=360;while(angle-lastAngle< -180)angle+=360;}lastAngle=angle;let bob=Math.sin(j/60*Math.PI*8+i)*h*.007;keys.push({offset:j/(N*12),transform:`translate3d(${xy[0]*100}cqw,${(xy[1]*h+bob)*100/h}cqh,0) translate(-50%,-50%) rotate(${angle}deg)`});}const duration=durations[i]*1000;animations.push(n.animate(keys,{duration,iterations:Infinity,delay:-duration*[.08,.31,.52,.76,.19,.63][i],easing:'linear'}));});}
+  const summerStyle=el("style","",document.head);summerStyle.textContent=`.dp2-dragonfly{position:absolute;left:0;top:0;aspect-ratio:1.55;pointer-events:none;transform-origin:center;perspective:150px}.dp2-df-wing{position:absolute;width:50%;height:100%;top:0;background-size:100% 100%;background-repeat:no-repeat;transform-origin:100% 40%;animation:dp2-dfbeat var(--beat) ease-in-out infinite alternate}.dp2-df-wing.right{right:0;left:auto;transform-origin:0 40%;animation-name:dp2-dfbeat-right}.dp2-df-body{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}@keyframes dp2-dfbeat{0%{transform:rotateY(7deg)}100%{transform:rotateY(68deg)}}@keyframes dp2-dfbeat-right{0%{transform:rotateY(-7deg)}100%{transform:rotateY(-68deg)}}
+.dp2-firefly{position:absolute;left:0;top:0;pointer-events:none;aspect-ratio:1}.dp2-firefly i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fffbd4 0%,#f8ff95 9%,#dfff73d9 16%,#c9ff5b50 35%,#9ddb3700 70%);animation:dp2-firepulse var(--pulse) ease-in-out infinite;animation-delay:var(--delay)}@keyframes dp2-firepulse{0%,100%{opacity:.08;transform:scale(.62)}22%{opacity:.15;transform:scale(.75)}43%{opacity:1;transform:scale(1)}58%{opacity:.8;transform:scale(.9)}77%{opacity:.12;transform:scale(.7)}}
+.dp2-df-wing:not(.right){left:0}.dp2-dragonfly,.dp2-firefly{margin:0;padding:0;border:0;max-width:none;max-height:none;transition:none}.dp2-dragonfly .dp2-df-body{display:block;max-width:none;max-height:none}.dp2-firefly i{display:block;margin:0;padding:0;border:0;pointer-events:none}`;
+function dfWing(mirror){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 84"><g ${mirror?'transform="translate(64 0) scale(-1 1)"':''} fill="#dcf6f7" fill-opacity=".72" stroke="#547f91" stroke-width="1.25" stroke-linejoin="round"><path d="M63 31C44 16 16 3 4 9C-8 15 13 27 33 32L63 36Z"/><path d="M63 38C45 34 14 31 5 41C-2 52 18 55 37 49L63 42Z"/><g fill="none" opacity=".8" stroke-width=".7"><path d="M62 33Q26 20 4 13M52 29L33 13M34 24L21 11M20 20L10 11M27 23L13 24M40 28L24 29M62 40Q26 43 6 46M45 42L25 35M32 43L17 51M22 44L9 39M45 42L35 49"/></g></g></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;}
+const dfWings=[dfWing(false),dfWing(true)];
+const dfColors=['#45b9cb','#81af54','#4b8ad3','#d59442','#59b8bb'];
+const dfPaths=[[[.13,.64],[.21,.52],[.29,.56],[.24,.65],[.34,.69],[.20,.72]],[[.72,.53],[.83,.43],[.92,.52],[.86,.64],[.75,.61]],[[.39,.54],[.49,.47],[.57,.53],[.53,.61],[.64,.65],[.43,.67]],[[.66,.73],[.79,.65],[.88,.75],[.79,.83],[.67,.82]],[[.30,.40],[.42,.34],[.51,.40],[.47,.49],[.36,.51]]];
+const fireCenters=[[.08,.72],[.15,.62],[.21,.77],[.29,.65],[.32,.82],[.39,.72],[.67,.74],[.75,.66],[.82,.83],[.88,.68],[.93,.54],[.69,.55]];
+function summerRoute(animations,n,p,duration,delay,w,h,heading){const N=p.length,keys=[];function point(k,t){const a=p[(k-1+N)%N],b=p[k%N],c=p[(k+1)%N],d=p[(k+2)%N];return [0,1].map(j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(-a[j]+3*b[j]-3*c[j]+d[j])*t*t*t));}let lastAngle=null;for(let j=0;j<=N*16;j++){let k=Math.floor(j/16)%N,t=j%16/16,xy=point(k,t),q=point(k,t+.002),angle=Math.atan2((q[1]-xy[1])*h,(q[0]-xy[0])*w)*180/Math.PI+90;if(lastAngle!==null){while(angle-lastAngle>180)angle-=360;while(angle-lastAngle< -180)angle+=360;}lastAngle=angle;keys.push({offset:j/(N*16),transform:`translate3d(${xy[0]*100}cqw,${xy[1]*100}cqh,0) translate(-50%,-50%)${heading?` rotate(${angle}deg)`:''}`});}animations.push(n.animate(keys,{duration,delay,iterations:Infinity,easing:'linear'}));}
+function isFireflyPhase(){return phase==='twilight'||phase==='midnight';}
+function startSummerWildlife(layer,planes,animations){const w=1280,h=720;
+ if(isFireflyPhase()){fireCenters.forEach(([x,y],i)=>{const n=document.createElement('span');n.className='dp2-firefly';n.style.width=(15+(i%4)*4)/12.8+'cqw';n.style.setProperty('--pulse',(3.7+(i%5)*.8)+'s');n.style.setProperty('--delay',(-i*.71)+'s');n.append(document.createElement('i'));layer.append(n);planes.push(n);const dx=.015+(i%3)*.008,dy=.018+(i%4)*.005;summerRoute(animations,n,[[x-dx,y],[x,y-dy],[x+dx,y-.006],[x+dx*.5,y+dy],[x-dx*.5,y+dy*.5]],(14+i%5*3)*1000,-i*1300,w,h,false);});return;}
+ dfPaths.forEach((p,i)=>{const n=document.createElement('div');n.className='dp2-dragonfly';n.style.width=[35,29,25,42,22][i]/12.8+'cqw';n.style.opacity='1';n.style.setProperty('--beat',(.055+i*.009)+'s');for(let j=0;j<2;j++){const v=document.createElement('span');v.className='dp2-df-wing '+(j?'right':'left');v.style.backgroundImage=dfWings[j];n.append(v);}n.insertAdjacentHTML('beforeend',`<svg class="dp2-df-body" viewBox="0 0 128 84" xmlns="http://www.w3.org/2000/svg"><path d="M64 34Q61 52 63 76Q64 82 66 76L68 34Z" fill="${dfColors[i]}" stroke="#244a4b" stroke-width="1.3"/><path d="M63 46L67 46M63 53L67 53M63 60L66 60M64 67L66 67" stroke="#25474d" stroke-width="1.4"/><ellipse cx="64" cy="33" rx="4.7" ry="10" fill="${dfColors[i]}" stroke="#25474d"/><ellipse cx="64" cy="22" rx="5.6" ry="5" fill="#253d41"/><circle cx="61.5" cy="21" r="3" fill="#96d1bf"/><circle cx="66.5" cy="21" r="3" fill="#96d1bf"/></svg>`);layer.append(n);planes.push(n);const duration=[18,24,21,26,29][i]*1000;summerRoute(animations,n,p,duration,-duration*[.1,.37,.59,.78,.28][i],w,h,true);});
+}
+
   function createWinterWeather(parent) {
     const layer=el('div','dp2-weather-textures',parent);
     layer.setAttribute('aria-hidden','true');
@@ -62,17 +94,34 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
     const IDLE_MS=60000;
     let planes=[], animations=[], disposed=false, timer=0, lastInput=performance.now();
     let pointerX=null,pointerY=null;
+    let birdTimer=0,birdFlight=null,birdNode=null,birdsLayer=null;
+    function canBirds(){return !disposed&&(season==='spring'||season==='summer')&&phase!==''&&phase!=='midnight'&&snowEnabled&&!document.hidden&&performance.now()-lastInput>=IDLE_MS&&planes.length>0;}
+    function stopBirds(){clearTimeout(birdTimer);birdTimer=0;if(birdFlight){birdFlight.onfinish=null;birdFlight.cancel();birdFlight=null;}birdsLayer?.remove();birdsLayer=null;birdNode=null;}
+    function scheduleBirds(delay){if(birdTimer||birdNode||!canBirds())return;birdTimer=setTimeout(()=>{birdTimer=0;if(canBirds())launchBirds();},delay);}
+    function launchBirds(){if(!canBirds()||birdNode)return;
+ const w=1280,h=720,reverse=Math.random()<.5,count=(Math.random()<.65?1:3+Math.floor(Math.random()*3));
+ const group=document.createElement('div');group.className='dp2-bird-flock';group.dataset.count=count;group.dataset.direction=reverse?'left':'right';birdNode=group;
+ const ink=phase==='twilight'?'#3b3040':'#354553';
+ for(let i=0;i<count;i++){const n=document.createElement('span');n.className='dp2-bird';const side=i===0?0:(i%2?1:-1),rank=Math.ceil(i/2),sz=(11.5+(i%3)*1.35)*w/1000; n.style.cssText=`width:${sz/12.8}cqw;left:${-rank*1.6}cqw;top:${side*rank*1.5+(i%2)*.3}cqh;opacity:${.78+(i%3)*.07};--beat:${.36+(i%3)*.09}s;--delay:${-i*.11}s`;
+ n.innerHTML=`<svg viewBox="0 0 32 26" xmlns="http://www.w3.org/2000/svg" fill="${ink}"><path class="dp2-wing-far" opacity=".66" d="M17 13 C16 8 12 3 6 1 C7 5 9 9 12 12 L15 15 Z"/><path class="dp2-bird-body" d="M2 14 L10 12.3 C14 10.1 18 10.6 21.3 11.6 C22.5 9.7 24.7 9.1 26.4 10.3 L30.6 12.2 L26.6 13.1 C24.8 15 21.7 16 17.6 16.1 C13.6 16.1 10.8 15 9 14.5 L2.1 16.3 L5.3 14.6 Z"/><path class="dp2-wing-near" d="M17 13 C14 10.2 13.5 4.1 9.2 .9 C7.7 .1 6.4 0 5.2 .4 L7.8 4.1 L5.9 3.8 L9.5 8.6 L8 8 L12 13 C13.3 15.1 15.8 15.6 17 13 Z"/></svg>`;group.append(n);}
+ birdsLayer=el('div','dp2-birds',layer);const mask=`url("${new URL(`wallpapers/${season}/sky-mask.png${season==='summer'?'?v=0.1.23':''}`,sceneBase).href}")`;imp(birdsLayer,{'mask-image':mask,'-webkit-mask-image':mask});birdsLayer.append(group);
+ // The original sky mask occludes birds behind tree branches and the mountain ridge.
+ const a=reverse?.83:.22,b=reverse?.22:.83, flip=reverse?-1:1,ys=[.235,.198,.188,.19,.205,.215];
+ const keys=ys.map((y,i)=>({transform:`translate3d(${(a+(b-a)*i/(ys.length-1))*100}cqw,${y*100}cqh,0) scaleX(${flip})`,opacity:i===0||i===ys.length-1?0:1}));
+ birdFlight=group.animate(keys,{duration:22000,fill:'both',easing:'linear'});birdFlight.onfinish=()=>{birdsLayer?.remove();birdsLayer=null;birdNode=null;birdFlight=null;if(canBirds())scheduleBirds(90000+Math.random()*90000);else stopBirds();};
+    }
     function status(value){if(root.dataset.dp2SnowStatus!==value){root.dataset.dp2SnowStatus=value;updateSnowStatus();}}
     function clearTimer(){if(timer){clearTimeout(timer);timer=0;}}
-    function stopSnow(){for(const a of animations)a.cancel();for(const n of planes)n.remove();planes=[];animations=[];}
+    function stopSnow(){stopBirds();for(const a of animations)a.cancel();for(const n of planes)n.remove();planes=[];animations=[];}
     function updateLayer(){
       const showMist=season==='winter'&&snowEnabled&&!document.hidden&&phase==='morning';
       imp(mist,{display:showMist?'block':'none'});
-      imp(layer,{display:showMist||planes.length?'block':'none',visibility:'visible',opacity:phase==='midnight'?'0.85':phase==='twilight'?'0.95':'1'});
+      imp(layer,{display:showMist||planes.length?'block':'none',visibility:'visible',opacity:season==='summer'?'1':phase==='midnight'?'0.85':phase==='twilight'?'0.95':'1'});
     }
     function check(){
       if(disposed)return;
       if(!snowEnabled||document.hidden){clearTimer();stopSnow();updateLayer();status(!snowEnabled?'off':'paused-hidden');return;}
+      if(season==='spring'&&(!phase||phase==='midnight')){clearTimer();stopSnow();updateLayer();status('night');return;}
       const remaining=IDLE_MS-(performance.now()-lastInput);
       if(remaining>0){
         if(planes.length){stopSnow();updateLayer();}
@@ -84,6 +133,8 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
       clearTimer();
       if(!planes.length){
         if(season==='autumn')startAutumnLeaves(layer,planes,animations);
+        else if(season==='spring'){startSpringButterflies(layer,planes,animations);scheduleBirds(2500);}
+        else if(season==='summer'){startSummerWildlife(layer,planes,animations);if(phase!=='midnight')scheduleBirds(2500);}
         else for(const [i,duration,delay,sway] of [[0,15.5,-4.2,0.7],[1,8.5,-6.1,1.3]]){
           const n=el('div','dp2-snow-texture',layer);planes.push(n);
           imp(n,{position:'absolute',left:'-2%',top:'-50%',width:'104%',height:'150%',display:'block',visibility:'visible',opacity:'1','background-color':'transparent','background-image':`url("${snowTiles[i]}")`,'background-repeat':'repeat','background-size':'96.1538461538% 33.3333333333%','background-position':'0 0','pointer-events':'none',margin:'0',padding:'0',border:'0',animation:'none',transition:'none'});
@@ -113,7 +164,7 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
     document.addEventListener('visibilitychange',onVisibility);
     restart();
     return {draw(){updateLayer();check();},restart,
-      summary(){const name=season==='autumn'?'Autumn leaves':'Snowfall';if(!snowEnabled)return name+' disabled';if(document.hidden)return 'Paused — tab hidden';if(planes.length)return name+' active';return name+' starts in '+Math.max(0,Math.ceil((IDLE_MS-(performance.now()-lastInput))/1000))+' s';},
+      summary(){const name=season==='summer'?(isFireflyPhase()?(phase==='midnight'?'Fireflies':'Fireflies & birds'):'Dragonflies & birds'):season==='spring'?'Butterflies & birds':season==='autumn'?'Autumn leaves':'Snowfall';if(!snowEnabled)return name+' disabled';if(document.hidden)return 'Paused — tab hidden';if(season==='spring'&&phase==='midnight')return 'Midnight — butterflies and birds asleep';if(planes.length)return name+' active';return name+' starts in '+Math.max(0,Math.ceil((IDLE_MS-(performance.now()-lastInput))/1000))+' s';},
       dispose(){disposed=true;clearTimer();stopSnow();for(const type of activityEvents)window.removeEventListener(type,activity,true);document.removeEventListener('visibilitychange',onVisibility);layer.remove();delete root.dataset.dp2SnowStatus;}};
   }
   function mountScene() {
@@ -126,12 +177,14 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
     // Same approved cloud shapes. A little denser than spring/summer, no wall of clouds.
     const layout=[[1,23,2,170,-73.1,0.84],[3,16,12,230,-133.4,0.72],[2,24,6,190,-136.8,0.83],[4,22,0,205,-184.5,0.76],[1,18,10,250,-85.0,0.65],[3,15,15,270,-210.6,0.62]];
     if(season==='autumn'){layout.pop();[.43,.67,.91,.20,.78].forEach((v,i)=>layout[i][4]=-layout[i][3]*v);}
+    if(season==='spring'){layout.splice(4);[.43,.67,.91,.20].forEach((v,i)=>layout[i][4]=-layout[i][3]*v);}
+    if(season==='summer'){layout.splice(3);[.43,.67,.91].forEach((v,i)=>layout[i][4]=-layout[i][3]*v);}
     clouds=layout.map(([variant,w,y,period,delay,alpha])=>{const c=img('dp2-cloud',sky);c.dataset.variant=variant;css(c,{'--cloud-width':w+'%','--cloud-y':y+'%','--cloud-period':period+'s','--cloud-delay':delay+'s','--cloud-opacity':alpha});return c;});
     // The existing winter mask has no nontransparent pixels below 28.3%.
     // Limit the animated masked surface to the upper 30% of the stage,
     // retaining exactly the original mask scale and full-stage coordinates.
     css(sky,{bottom:'auto',height:'30%','mask-size':'100% 333.3333333333%','-webkit-mask-size':'100% 333.3333333333%'});
-    if(season==='autumn'){const mask=`url("${new URL('wallpapers/autumn/sky-mask.png',sceneBase).href}")`;css(sky,{'height':'34%','mask-size':'100% 294.1176470588%','-webkit-mask-size':'100% 294.1176470588%','mask-image':mask,'-webkit-mask-image':mask});}
+    if(season!=='winter'){const mask=`url("${new URL(`wallpapers/${season}/sky-mask.png${season==='summer'?'?v=0.1.23':''}`,sceneBase).href}")`;css(sky,{'height':'34%','mask-size':'100% 294.1176470588%','-webkit-mask-size':'100% 294.1176470588%','mask-image':mask,'-webkit-mask-image':mask});}
     // Browser-managed linear transforms; no animation-frame loop or per-frame layout reads.
     clouds.forEach((c,i)=>{
       const [,w,y,period,delay]=layout[i];
@@ -176,14 +229,15 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
     node.src=snowmanEmbedded[next];
   }
   function updateScene(){
-    if(getComputedStyle(root).getPropertyValue('--dp2-active').trim()!=='winter'){weather?.dispose();weather=null;if(scene?.isConnected)scene.remove();delete root.dataset.dp2Period;delete root.dataset.dp2SnowmanStatus;delete root.dataset.dp2Season;root.style.removeProperty('--dp2-autumn-wallpaper');phase='';return;}
+    if(getComputedStyle(root).getPropertyValue('--dp2-active').trim()!=='winter'){weather?.dispose();weather=null;if(scene?.isConnected)scene.remove();delete root.dataset.dp2Period;delete root.dataset.dp2SnowmanStatus;delete root.dataset.dp2Season;root.style.removeProperty('--dp2-autumn-wallpaper');root.style.removeProperty('--dp2-spring-wallpaper');root.style.removeProperty('--dp2-summer-wallpaper');phase='';return;}
+    if(seasonMode==='auto'){const current=calendarSeason();if(current!==season){switchSeason(current);return;}}
     mountScene();if(!scene?.isConnected)return;
     const next=phases[Math.floor(new Date().getHours()/6)];
     if(next===phase)return;phase=next;root.dataset.dp2Period=next;
-    if(season==='autumn')root.style.setProperty('--dp2-autumn-wallpaper',`url("${new URL(`wallpapers/autumn/${next}.webp`,sceneBase).href}")`);
-    const [x,y,size,period,hasRays]=(season==='autumn'?autumnCelestial:celestial)[next];
+    if(season!=='winter')root.style.setProperty(`--dp2-${season}-wallpaper`,`url("${new URL(`wallpapers/${season}/${next}.webp`,sceneBase).href}")`);
+    const [x,y,size,period,hasRays]=(season==='summer'?summerCelestial:season==='spring'?springCelestial:season==='autumn'?autumnCelestial:celestial)[next];
     css(sky,{'--cel-x':x+'%','--cel-y':y+'cqh','--cel-size':size+'%','--ray-period':period+'s'});
-    body.src=new URL(`effects/celestial/${season}/${next}-body.png`,sceneBase).href;
+    if(season==='summer'){body.hidden=true;body.style.setProperty('display','none','important');body.removeAttribute('src');}else body.src=new URL(`effects/celestial/${season}/${next}-body.png`,sceneBase).href;
     rays.hidden=!hasRays;if(hasRays)rays.src=new URL(`effects/celestial/${season}/${next}-rays.png`,sceneBase).href;else rays.removeAttribute('src');
     for(const c of clouds)c.src=new URL(`clouds/${next}-${c.dataset.variant}.webp?v=0.1.7`,sceneBase).href;
     if(season==='winter')setSnowman(next);else{delete root.dataset.dp2SnowmanStatus;weather?.restart();}if(!document.hidden)weather?.draw();
@@ -192,8 +246,8 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
     if(next===season)return;
     weather?.dispose();weather=null;if(scene?.isConnected){for(const a of scene.getAnimations({subtree:true}))a.cancel();scene.remove();}
     scene=stage=sky=body=rays=snowman=null;clouds=[];phase='';season=next;
-    delete root.dataset.dp2Season;delete root.dataset.dp2SnowmanStatus;root.style.removeProperty('--dp2-autumn-wallpaper');
-    try{localStorage.setItem(seasonKey,season);}catch{}
+    delete root.dataset.dp2Season;delete root.dataset.dp2SnowmanStatus;root.style.removeProperty('--dp2-autumn-wallpaper');root.style.removeProperty('--dp2-spring-wallpaper');root.style.removeProperty('--dp2-summer-wallpaper');
+    // Preference is saved only by the selector, not automatic season changes.
     updateScene();updateSnowStatus();
   }
   // Chat module is independent; no DOM reparenting or destruction of the actual chat.
@@ -313,7 +367,7 @@ for(let i=0;i<9;i++){let x=.32+random()*.32,y=.56+random()*.22,dx=(.025+random()
     hs.addEventListener('input',()=>{chatHeight=Number(hs.value);hv.textContent=chatHeight+'%';applyChatHeight();try{localStorage.setItem(heightKey,String(chatHeight));}catch{}});
     button('Reset height','Restore original chat height',()=>{hs.value='100';hs.dispatchEvent(new Event('input',{bubbles:true}));},menu);
     applyChatHeight();
-    const sl=el('label','',menu);sl.append(document.createTextNode('Season (test) '));const ss=el('select','',sl);ss.id='dp2-season-select';for(const [v,t] of [['winter','Winter'],['autumn','Autumn']]){const opt=el('option','',ss);opt.value=v;opt.textContent=t;}ss.value=season;ss.addEventListener('change',()=>switchSeason(ss.value));
+    const sl=el('label','',menu);sl.append(document.createTextNode('Season '));const ss=el('select','',sl);ss.id='dp2-season-select';for(const [v,t] of [['auto','Automatic'],['winter','Winter'],['autumn','Autumn'],['spring','Spring'],['summer','Summer']]){const opt=el('option','',ss);opt.value=v;opt.textContent=t;}ss.value=seasonMode;ss.addEventListener('change',()=>{seasonMode=ss.value;try{localStorage.setItem(seasonKey,seasonMode);}catch{}switchSeason(seasonMode==='auto'?calendarSeason():seasonMode);});
     const wl=el('label','',menu);const ws=el('input','',wl);ws.type='checkbox';ws.checked=snowEnabled;wl.append(document.createTextNode('Seasonal effects after 1 minute of inactivity'));
     ws.addEventListener('change',()=>{snowEnabled=ws.checked;try{localStorage.setItem(snowEnabledKey,snowEnabled?'on':'off');}catch{}weather?.restart();updateSnowStatus();});
     const snowStatus=el('p','',menu);snowStatus.id='dp2-snow-countdown';snowStatusText=document.createTextNode('');snowStatus.append(snowStatusText);
