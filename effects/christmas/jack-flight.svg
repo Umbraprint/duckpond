@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -19 745 119" role="img" aria-label="Jack in a Santa suit and hat, flying with four pairs of skeletal reindeer and skeletal Rudolph leading"><style>.leg{transform-box:view-box;transform-origin:var(--pivot);animation:gallop .64s ease-in-out infinite alternate;animation-delay:var(--delay)}.hind{animation-direction:alternate-reverse}.far{animation-delay:calc(var(--delay) - .16s)}@keyframes gallop{from{transform:rotate(-25deg)}to{transform:rotate(28deg)}}
+.jack-profile,.jack-front{transform-box:view-box;transform-origin:89.5px 22px;animation-duration:24s;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:1}
+.jack-profile{animation-name:jackProfile}
+.jack-front{opacity:0;animation-name:jackFront}
+@keyframes jackProfile{0%,44%{opacity:1;transform:scaleX(1)}46%{opacity:1;transform:scaleX(.65)}46.1%,58%{opacity:0;transform:scaleX(.65)}58.1%{opacity:1;transform:scaleX(.65)}60%,100%{opacity:1;transform:scaleX(1)}}
+@keyframes jackFront{0%,46%{opacity:0;transform:scaleX(.65)}46.1%{opacity:1;transform:scaleX(.65)}48%,56%{opacity:1;transform:scaleX(1)}58%{opacity:1;transform:scaleX(.65)}58.1%,100%{opacity:0;transform:scaleX(.65)}}
+.rudolph{opacity:1;filter:drop-shadow(0 0 3px #ff3333)}</style><path d="M120 37Q153 46 173 40L685 46M137 48L685 55" fill="none" stroke="#8e664a" stroke-width="1.2" opacity=".95" /><g class="coffin-sleigh" stroke-linejoin="round" stroke-linecap="round">
+<path d="M7 79Q10 91 29 92H125Q140 92 148 79Q152 70 146 69Q141 68 139 75" fill="none" stroke="#1c2526" stroke-width="5"/><path d="M7 79Q10 91 29 92H125Q140 92 148 79" fill="none" stroke="#7c8073" stroke-width="1.5"/><path d="M27 72L35 91M61 75L53 91M105 75L115 91" stroke="#252e2e" stroke-width="4"/>
+<!-- Garbage can at the rear (left of driver, opposite the reindeer). -->
+<g class="rear-bin" transform="rotate(-10 24 61)"><path d="M8 36L12 72Q24 78 39 72L43 36Z" fill="#45433e" stroke="#242625" stroke-width="1.7"/><path d="M15 42l4 28M25 42v31M35 42l-3 28" stroke="#69665c" stroke-width="2"/><ellipse cx="25.5" cy="36" rx="19" ry="5" fill="#737169" stroke="#282a28" stroke-width="1.5"/><path d="M19 33v-5q6-4 12 0v5" fill="none" stroke="#353734" stroke-width="2.6"/><path d="M7 54q15 6 35 1" stroke="#a28a62" stroke-width="2" fill="none"/></g>
+<path d="M40 43L49 34H112L139 44V63L118 77H53L40 66Z" fill="#33493f" stroke="#202b27" stroke-width="2"/><path d="M43 40L52 33H112L141 43L139 49H47Z" fill="#637367" stroke="#29352d" stroke-width="1.5"/>
+<path d="M65 45V31Q65 26 70 26H84Q90 26 90 31V59" fill="#47594e" stroke="#24352d" stroke-width="2"/>
+<path d="M71 52Q64 37 74 28Q83 24 94 32L103 52Z" fill="#cb3941" stroke="#78252b" /><g class="jack-head jack-profile" stroke-linejoin="round"><path d="M77 21Q76 8 88 8Q101 8 103 20Q104 26 100 29L99 34Q90 39 82 34L82 29Q77 27 77 21Z" fill="#fff4de" stroke="#716b68" stroke-width=".9" /><ellipse cx="96" cy="21" rx="4.7" ry="5.7" fill="#18171c" /><path d="M102 25l-2 2 2 1" fill="#2a2527" /><path d="M85 28Q93 34 100 30M87 28l-1 4m4-2v4m4-3v4m4-4v3" fill="none" stroke="#30252a" stroke-width="1.15" stroke-linecap="round" /></g><g class="jack-head jack-front" stroke-linejoin="round"><path d="M76 21Q76 8 89 8Q103 8 103 21Q103 27 99 30L98 34Q90 39 81 34L80 30Q76 27 76 21Z" fill="#fff4de" stroke="#716b68" stroke-width=".9"/><ellipse cx="83.6" cy="21" rx="4.7" ry="5.6" fill="#18171c"/><ellipse cx="95.5" cy="21" rx="4.7" ry="5.6" fill="#18171c"/><path d="M89 25l-1.6 2h3.2z" fill="#30252a"/><path d="M80.5 29Q89.5 37 98.5 29M82 29l-1 3m4-1v4m4-3v4m4-4v4m4-5 1 3" fill="none" stroke="#30252a" stroke-width="1.05" stroke-linecap="round"/></g><g class="santa-hat"><path d="M77 12Q77 0 89 -4Q103 -5 102 8L96 13Q90 2 81 7L72 13L65 8Q66 1 74 1L83 0Z" fill="#d63b44" stroke="#812b32" stroke-width=".9"/><path d="M76 12Q88 9 101 12" stroke="#fff8e9" stroke-width="4.2" stroke-linecap="round" fill="none"/><circle cx="65" cy="8" r="3.8" fill="#fff8e9" stroke="#d5d4cb" stroke-width=".55"/></g><path d="M91 37L105 43 120 37" fill="none" stroke="#ca3641" stroke-width="7" stroke-linecap="round" /><circle cx="121" cy="37" r="3" fill="#f1ebe2" /><path d="M70 45l25 0" stroke="#e8e5db" stroke-width="4" /><path d="M42 54L54 50H115L140 45V64L118 78H54L42 67Z" fill="#465a4c" stroke="#202e29" stroke-width="2"/><path d="M47 57L57 54H113L135 50V62L116 74H56L47 65Z" fill="#3b4e43" stroke="#718073" stroke-width="1.2"/><path d="M61 61q0 7 11 7t11-7M93 61q0 7 11 7t11-7" fill="none" stroke="#a58b60" stroke-width="2.3"/><path d="M56 77l4 8 7-7 8 7 7-7 8 7 8-7 8 7 8-8" fill="none" stroke="#1f2927" stroke-width="2.5"/></g><g transform="translate(237 32) scale(.91)" opacity=".88" color="#342d2a" style="--delay:-0.14s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(354 32) scale(.91)" opacity=".88" color="#342d2a" style="--delay:-0.22000000000000003s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(471 32) scale(.91)" opacity=".88" color="#342d2a" style="--delay:-0.30000000000000004s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(588 32) scale(.91)" opacity=".88" color="#342d2a" style="--delay:-0.38s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(205 55)" color="#342d2a" style="--delay:-0.0s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(322 55)" color="#342d2a" style="--delay:-0.08s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(439 55)" color="#342d2a" style="--delay:-0.16s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(556 55)" color="#342d2a" style="--delay:-0.24s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="1.6" fill="#766d65" />
+ </g></g><g transform="translate(688 55)" color="#f92535" style="--delay:-0.32s"><g class="deer skeletal" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="none" stroke="#a99f91" stroke-width="3.5">
+ <g class="hind leg far" style="--pivot: -19px 6px"><path d="M-19 6l-9 12 11 8 -4 5" /><circle cx="-28" cy="18" r="1.8" fill="#d4cbba" /><path d="M-21 31l5 1" stroke="#635d5b" /></g>
+ <g class="front leg far" style="--pivot: 16px 5px"><path d="M16 5l7 12 -5 10 8 4" /><circle cx="23" cy="17" r="1.8" fill="#d4cbba" /><path d="M26 31h5" stroke="#635d5b" /></g></g>
+ <path d="M-26 -6l-7 -3 -5 -5" fill="none" stroke="#dfd6c5" stroke-width="2.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#665e5b" stroke-width="5.5" />
+ <path d="M-28 -7Q-8 -15 17 -8L24 -12L27 -26" fill="none" stroke="#e9e1d0" stroke-width="3.4" />
+ <g stroke="#e7ddca" stroke-width="2.7" fill="none"><path d="M-15 -11Q-19 1 -11 8Q-4 9 -3 2M-8 -12Q-12 1 -4 10Q3 11 4 2M0 -12Q-4 1 4 10Q11 10 12 0M8 -11Q4 1 12 8Q18 7 19 -3" /><path d="M-11 8Q4 14 17 6" /><path d="M23 -19l6 2m-8 3 6 2m-9 3 6 2" /></g>
+ <path d="M-28 -8Q-18 -9 -18 0L-22 8 -29 3Z M15 -8Q23 -8 25 0L19 9 13 1Z" fill="#e3dac7" stroke="#776e64" stroke-width="1.2" />
+ <path d="M26 -22Q24 -30 34 -30L41 -27 49 -20 48 -15 37 -15 33 -19 27 -17Z" fill="#eee5d3" stroke="#776e64" stroke-width="1.2" /><ellipse cx="35" cy="-24" rx="3.3" ry="3.6" fill="#25232a" /><path d="M42 -20l4 1 -1 2M33 -16q6 5 13 1M37 -15v3m4-3v3" fill="none" stroke="#615952" stroke-width="1.4" />
+ <path d="M29 -28l-4 -14 -9 -7m10 14 5 -12m-5 5 -1 -11m8 25 6 -13 7 -5m-8 9 -3 -12m5 7 9 -4" stroke="#d7cebc" stroke-width="2" fill="none" />
+ <g class="hind leg" style="--pivot: -17px 6px"><path d="M-17 6l-6 13 12 4 6 9" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="-23" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M-5 32h6" stroke="#746c64" stroke-width="3" /></g>
+ <g class="front leg" style="--pivot: 17px 5px"><path d="M17 5l4 14 12 5 5 7" fill="none" stroke="#f2e7d4" stroke-width="3.5" /><circle cx="21" cy="19" r="2" fill="#ede4d3" stroke="#978c7a" stroke-width=".7" /><path d="M38 31h5" stroke="#746c64" stroke-width="3" /></g>
+ <path d="M20 -8l7 8M-10 -12l2 23" stroke="#a7343c" stroke-width="2.2" /><path d="M-9 -10l3 2" stroke="#e8b44e" stroke-width="1.7" />
+ <circle cx="47" cy="-17.5" r="2.8" fill="#ff303a" />
+ </g></g><circle class="rudolph" cx="735" cy="37.5" r="3" fill="#ff393d" /></svg>
